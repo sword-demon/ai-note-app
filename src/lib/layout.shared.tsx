@@ -17,7 +17,7 @@ export const linkItems = [
   {
     icon: <FolderGit2 />,
     text: "Projects",
-    url: "/projects/gorm-generate",
+    url: "/projects",
     active: "nested-url" as const,
   },
 ];
