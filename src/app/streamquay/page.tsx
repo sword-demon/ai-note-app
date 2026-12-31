@@ -1,6 +1,7 @@
 import {
   Apple,
   ArrowUpRight,
+  Coffee,
   Download,
   Github,
   ListVideo,
@@ -9,6 +10,7 @@ import {
   Music2,
   PanelsTopLeft,
   SlidersHorizontal,
+  X,
 } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -164,6 +166,50 @@ export default async function StreamQuayPage() {
         <a href={`${repo}#readme`} className="hover:text-white">
           StreamQuay · 使用说明 ↗
         </a>
+        <button
+          type="button"
+          popoverTarget="coffee"
+          className="flex min-h-11 cursor-pointer items-center gap-2 transition-colors hover:text-white focus-visible:text-white"
+        >
+          <Coffee size={16} aria-hidden />
+          请我喝杯咖啡
+        </button>
+        <div
+          id="coffee"
+          popover="auto"
+          role="dialog"
+          aria-labelledby="coffee-title"
+          className="fixed inset-0 m-auto max-h-[90dvh] w-[min(22rem,92vw)] overflow-y-auto rounded-2xl border border-white/15 bg-zinc-950 p-6 text-center text-zinc-100 shadow-2xl backdrop:bg-black/70"
+        >
+          <button
+            type="button"
+            popoverTarget="coffee"
+            popoverTargetAction="hide"
+            aria-label="关闭赞赏码"
+            className="absolute top-1 right-1 grid size-11 cursor-pointer place-items-center text-zinc-400 hover:text-white"
+          >
+            <X size={18} aria-hidden />
+          </button>
+          <Coffee className="mx-auto text-indigo-400" aria-hidden />
+          <h2 id="coffee-title" className="mt-3 text-lg font-semibold">
+            请我喝杯咖啡
+          </h2>
+          <p className="mt-2 text-balance leading-6 text-zinc-400">
+            如果 StreamQuay 帮你省了点时间，欢迎请我喝杯咖啡。谢谢你的支持！
+          </p>
+          <div className="relative mx-auto my-5 aspect-square w-full max-w-56 overflow-hidden rounded-xl bg-white">
+            {/* 原图中的赞赏码为 504px 正方形，顶部距边缘 189px。 */}
+            <Image
+              src="/projects/streamquay/coffee.jpg"
+              alt="微信赞赏码"
+              width={1210}
+              height={1210}
+              unoptimized
+              className="absolute -top-[37.5%] left-1/2 w-[240.08%] max-w-none -translate-x-1/2"
+            />
+          </div>
+          <p className="text-zinc-400">微信扫码或长按保存图片</p>
+        </div>
         <div className="flex gap-5">
           <a
             href={release.portable}
