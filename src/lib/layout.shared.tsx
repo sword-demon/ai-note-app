@@ -1,5 +1,10 @@
 import type { BaseLayoutProps } from "fumadocs-ui/layouts/shared";
-import { BookAIcon, FolderGit2, NewspaperIcon } from "lucide-react";
+import {
+  BookAIcon,
+  FolderGit2,
+  MonitorDown,
+  NewspaperIcon,
+} from "lucide-react";
 
 export const linkItems = [
   {
@@ -18,6 +23,12 @@ export const linkItems = [
     icon: <FolderGit2 />,
     text: "Projects",
     url: "/projects",
+    active: "nested-url" as const,
+  },
+  {
+    icon: <MonitorDown />,
+    text: "StreamQuay",
+    url: "/streamquay",
     active: "nested-url" as const,
   },
 ];
